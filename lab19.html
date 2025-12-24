@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Portal</title>
+    <style>
+        /* General styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2c3e50;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        /* Header */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        /* Navigation bar */
+        nav {
+            background-color: #34495e;
+            overflow: hidden;
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: white;
+            padding: 14px 20px;
+            text-align: center;
+        }
+
+        nav a:hover {
+            background-color:red;
+        }
+
+        /* Main container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        /* Job Listings Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: black;
+            color: white;
+        }
+
+        /* Application Form */
+        form {
+            margin-top: 20px;
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color:black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #34495e;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: lightgreen;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            nav a {
+                float: none;
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Job Portal</h1>
+        <p>Find Your Dream Job!</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#jobs">Job Listings</a>
+        <a href="#apply">Apply Now</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Job Listings Section -->
+    <div class="container" id="jobs">
+        <h2>Available Job Listings</h2>
+        <table>
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Experience</th>
+                <th>Apply</th>
+            </tr>
+            <tr>
+                <td>Frontend Developer</td>
+                <td>ABC Tech</td>
+                <td>New York</td>
+                <td>2+ Years</td>
+                <td><a href="#apply">Apply Now</a></td>
+            </tr>
+            <tr>
+                <td>Backend Developer</td>
+                <td>XYZ Solutions</td>
+                <td>San Francisco</td>
+                <td>3+ Years</td>
+                <td><a href="#apply">Apply Now</a></td>
+            </tr>
+            <tr>
+                <td>UI/UX Designer</td>
+                <td>Creative Minds</td>
+                <td>Remote</td>
+                <td>1+ Years</td>
+                <td><a href="#apply">Apply Now</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Application Form Section -->
+    <div class="container" id="apply">
+        <h2>Job Application Form</h2>
+        <form id="jobForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="tel" id="phone" placeholder="Phone Number" required>
+            <select id="position" required>
+                <option value="">Select Position</option>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="Backend Developer">Backend Developer</option>
+                <option value="UI/UX Designer">UI/UX Designer</option>
+            </select>
+            <textarea id="coverLetter" rows="5" placeholder="Cover Letter" required></textarea>
+            <button type="submit">Submit Application</button>
+        </form>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="container" id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: contact@jobportal.com</p>
+        <p>Phone: +1 234 567 890</p>
+        <p>Address: 123 Job Street, Tech City</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Job Portal. All rights reserved.
+    </footer>
+
+    <!-- JavaScript to handle form submission -->
+    <script>
+        const form = document.getElementById('jobForm');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Your application has been submitted successfully!');
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>

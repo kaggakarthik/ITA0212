@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive String Operations</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: rgba(0,0,0,0.3);
+            padding: 30px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        main {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card {
+            background-color: rgba(0,0,0,0.3);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin: 15px 0;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+        input, button {
+            padding: 8px 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+        }
+        button {
+            background-color: #fff;
+            color: #333;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #f1f1f1;
+        }
+        .output {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #ffd700;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(0,0,0,0.3);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Interactive String Operations
+    </header>
+
+    <main>
+        <div class="card">
+            <h3>Enter your first string:</h3>
+            <input type="text" id="str1" placeholder="First string">
+            
+            <h3>Enter your second string (for joining):</h3>
+            <input type="text" id="str2" placeholder="Second string">
+
+            <h3>Enter index (for charAt/charCodeAt):</h3>
+            <input type="number" id="index" placeholder="Index (0-based)">
+
+            <h3>Enter Unicode value (for fromCharCode):</h3>
+            <input type="number" id="unicode" placeholder="Unicode value">
+
+            <button onclick="performStringOperations()">Perform Operations</button>
+
+            <div class="output" id="charAtOutput"></div>
+            <div class="output" id="charCodeOutput"></div>
+            <div class="output" id="concatOutput"></div>
+            <div class="output" id="fromCharCodeOutput"></div>
+            <div class="output" id="toUpperCaseOutput"></div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 Interactive String Page
+    </footer>
+
+    <script>
+        function performStringOperations() {
+            const str1 = document.getElementById('str1').value;
+            const str2 = document.getElementById('str2').value;
+            const index = parseInt(document.getElementById('index').value);
+            const unicode = parseInt(document.getElementById('unicode').value);
+
+            // 1. Character at index
+            let charAtOutput = '';
+            if (!isNaN(index) && index >= 0 && index < str1.length) {
+                charAtOutput = `Character at index ${index} of "${str1}": <strong>${str1.charAt(index)}</strong>`;
+            } else {
+                charAtOutput = `Invalid index for string "${str1}"`;
+            }
+            document.getElementById('charAtOutput').innerHTML = charAtOutput;
+
+            // 2. Unicode of character at index
+            let charCodeOutput = '';
+            if (!isNaN(index) && index >= 0 && index < str1.length) {
+                charCodeOutput = `Unicode of character at index ${index} of "${str1}": <strong>${str1.charCodeAt(index)}</strong>`;
+            } else {
+                charCodeOutput = '';
+            }
+            document.getElementById('charCodeOutput').innerHTML = charCodeOutput;
+
+            // 3. Join strings
+            const concatOutput = `Joined string: <strong>${str1.concat(" ", str2)}</strong>`;
+            document.getElementById('concatOutput').innerHTML = concatOutput;
+
+            // 4. Convert Unicode to character
+            let fromCharCodeOutput = '';
+            if (!isNaN(unicode)) {
+                fromCharCodeOutput = `Character from Unicode ${unicode}: <strong>${String.fromCharCode(unicode)}</strong>`;
+            }
+            document.getElementById('fromCharCodeOutput').innerHTML = fromCharCodeOutput;
+
+            // 5. Convert string to uppercase
+            const toUpperCaseOutput = `Uppercase of "${str1}": <strong>${str1.toUpperCase()}</strong>`;
+            document.getElementById('toUpperCaseOutput').innerHTML = toUpperCaseOutput;
+        }
+    </script>
+</body>
+</html>

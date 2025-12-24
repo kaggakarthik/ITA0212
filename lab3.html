@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Relative Positioning – Expanded Example</title>
+
+    <style>
+        /* Page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        /* Parent container */
+        .parent {
+            width: 500px;
+            height: 300px;
+            background-color: #e3f2fd;
+            border: 3px solid #2196f3;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Normal child (no positioning) */
+        .child-normal {
+            width: 200px;
+            height: 80px;
+            background-color: #c8e6c9;
+            border: 2px solid #4caf50;
+            margin-bottom: 10px;
+        }
+
+        /* Relative positioned child */
+        .child-relative {
+            width: 200px;
+            height: 100px;
+            background-color: #ffccbc;
+            border: 2px solid #ff5722;
+
+            /* Relative positioning */
+            position: relative;
+
+            /* Moves relative to its original position */
+            top: 30px;
+            left: 40px;
+        }
+
+        /* Another relative example */
+        .child-relative-2 {
+            width: 200px;
+            height: 80px;
+            background-color: #d1c4e9;
+            border: 2px solid #673ab7;
+
+            position: relative;
+            top: -20px;
+            left: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CSS Relative Positioning Example</h1>
+    <p>
+        This page demonstrates how elements move <strong>relative to their original
+        position</strong> while staying inside the parent container.
+    </p>
+
+    <div class="parent">
+        <h2>Parent Element</h2>
+
+        <div class="child-normal">
+            Normal Child (No Positioning)
+        </div>
+
+        <div class="child-relative">
+            Relative Child 1<br>
+            (top: 30px, left: 40px)
+        </div>
+
+        <div class="child-relative-2">
+            Relative Child 2<br>
+            (top: -20px, left: 80px)
+        </div>
+    </div>
+
+    <h3>Key Observations:</h3>
+    <ul>
+        <li>Relative positioning does <strong>not</strong> remove the element from normal flow</li>
+        <li>Space for the element is still preserved</li>
+        <li>The element moves from its original position</li>
+        <li>Other elements are not affected by the movement</li>
+    </ul>
+
+</body>
+</html>

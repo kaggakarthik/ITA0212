@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Box Model Explained</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-top: 20px;
+        }
+
+        /* General Box Style */
+        .box {
+            width: 350px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 5px solid #2c3e50;
+            background-color: #ecf0f1;
+            position: relative;
+        }
+
+        /* Nested Box */
+        .nested-box {
+            padding: 15px;
+            border: 3px dashed #e74c3c;
+            margin: 15px;
+            background-color: #f9e79f;
+            position: relative;
+        }
+
+        /* Inner-most Box */
+        .inner-box {
+            padding: 10px;
+            border: 2px dotted #27ae60;
+            margin: 10px;
+            background-color: #aed6f1;
+            position: relative;
+        }
+
+        /* Labels for box areas */
+        .label {
+            position: absolute;
+            font-size: 12px;
+            font-weight: bold;
+            background-color: rgba(255,255,255,0.7);
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        .box .label-content { top: 5px; left: 5px; }
+        .box .label-padding { top: 5px; right: 5px; }
+        .box .label-border { bottom: 5px; left: 5px; }
+        .box .label-margin { bottom: 5px; right: 5px; }
+
+        /* Hover effects to highlight areas */
+        .box:hover { background-color: #d5dbdb; }
+        .nested-box:hover { background-color: #fcf3cf; }
+        .inner-box:hover { background-color: #d6eaf8; }
+    </style>
+</head>
+<body>
+
+    <h1>CSS Box Model with Nested Boxes</h1>
+
+    <div class="box">
+        Parent Box
+        <span class="label label-content">Content</span><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Box Model Sections</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .section {
+            width: 90%;
+            max-width: 700px;
+            background-color: #fff;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px #aaa;
+        }
+
+        .box {
+            width: 300px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 5px solid #2c3e50;
+            background-color: #ecf0f1;
+            position: relative;
+        }
+
+        .nested-box {
+            padding: 15px;
+            border: 3px dashed #e74c3c;
+            margin: 15px;
+            background-color: #f9e79f;
+        }
+
+        .inner-box {
+            padding: 10px;
+            border: 2px dotted #27ae60;
+            margin: 10px;
+            background-color: #aed6f1;
+        }
+
+        /* Labels */
+        .label {
+            position: absolute;
+            font-size: 12px;
+            font-weight: bold;
+            background-color: rgba(255,255,255,0.7);
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        .content-label { top: 5px; left: 5px; }
+        .padding-label { top: 5px; right: 5px; }
+        .border-label { bottom: 5px; left: 5px; }
+        .margin-label { bottom: 5px; right: 5px; }
+
+        /* Hover effect */
+        .box:hover { background-color: #d5dbdb; }
+        .nested-box:hover { background-color: #fcf3cf; }
+        .inner-box:hover { background-color: #d6eaf8; }
+    </style>
+</head>
+<body>
+
+    <h1>CSS Box Model Explained</h1>
+
+    <!-- Section 1: Parent Box -->
+    <div class="section">
+        <h2>1. Parent Box</h2>
+        <div class="box">
+            Parent Box
+            <span class="label content-label">Content</span>
+            <span class="label padding-label">Padding</span>
+            <span class="label border-label">Border</span>
+            <span class="label margin-label">Margin</span>
+        </div>
+        <p>This section shows a simple parent box. Notice the content area, padding, border, and margin.</p>
+    </div>
+
+    <!-- Section 2: Nested Boxes -->
+    <div class="section">
+        <h2>2. Nested Boxes</h2>
+        <div class="box">
+            Parent Box
+            <div class="nested-box">
+                Nested Box
+                <div class="inner-box">
+                    Inner Box
+                </div>
+            </div>
+        </div>
+        <p>This section demonstrates nested boxes. Each box has its own padding, border, and margin, which all stack together.</p>
+    </div>
+
+    <!-- Section 3: Interactive Example -->
+    <div class="section">
+        <h2>3. Interactive Box Model Example</h2>
+        <p>Hover over each box to see how the background changes for content, padding, and borders.</p>
+        <div class="box">
+            Hover Me
+            <div class="nested-box">
+                Nested Hover
+                <div class="inner-box">
+                    Inner Hover
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+        <span class="label label-padding">Padding</span>
+        <span class="label label-border">Border</span>
+        <span class="label label-margin">Margin</span>
+
+        <div class="nested-box">
+            Nested Box
+            <span class="label label-content">Content</span>
+            <span class="label label-padding">Padding</span>
+            <span class="label label-border">Border</span>
+            <span class="label label-margin">Margin</span>
+
+            <div class="inner-box">
+                Inner Box
+                <span class="label label-content">Content</span>
+                <span class="label label-padding">Padding</span>
+                <span class="label label-border">Border</span>
+                <span class="label label-margin">Margin</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

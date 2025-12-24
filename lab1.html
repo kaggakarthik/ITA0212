@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sample Web Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Internal CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #fafafa;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        section {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <img src="https://tse1.mm.bing.net/th/id/OIP.TYJqmFIrO3WDbgmf8QsAowHaE8?pid=Api&h=220&P=0"
+             alt="Website Logo" width="100">
+
+        <h1>My Website</h1>
+        <h2>Welcome to My Web Page</h2>
+
+        <nav>
+            <a href="lab3.html">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <p>This is the header section of the webpage.</p>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <section id="home">
+            <h2>Home</h2>
+            <p>
+                This section introduces the website. It provides an overview of
+                what users can expect when they visit this page.
+            </p>
+        </section>
+
+        <section id="about">
+            <h2>About Us</h2>
+            <p>
+                We are a sample website created to demonstrate basic HTML,
+                CSS, and JavaScript concepts.
+            </p>
+        </section>
+
+        <section id="services">
+            <h2>Our Services</h2>
+            <ul>
+                <li>Web Design</li>
+                <li>Web Development</li>
+                <li>JavaScript Programming</li>
+            </ul>
+        </section>
+
+        <section id="calculator">
+            <h2>Nearest Odd Number Finder</h2>
+            <p>Enter a number to find the nearest odd number.</p>
+
+            <input type="number" id="num" placeholder="Enter a number">
+            <button onclick="findNearestOdd()">Find</button>
+
+            <p id="result"></p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Email: contact@mywebsite.com</p>
+            <p>Phone: +123 456 7890</p>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function findNearestOdd() {
+            let number = parseInt(document.getElementById("num").value);
+
+            if (isNaN(number)) {
+                document.getElementById("result").innerHTML =
+                    "Please enter a valid number.";
+                return;
+            }
+
+            if (number % 2 !== 0) {
+                document.getElementById("result").innerHTML =
+                    "Nearest odd number is: " + number;
+            } else {
+                document.getElementById("result").innerHTML =
+                    "Nearest odd number is: " + (number + 1);
+            }
+        }
+    </script>
+
+</body>
+</html>

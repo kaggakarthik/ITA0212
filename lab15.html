@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Background Repeat Example</title>
+
+    <!-- Internal CSS -->
+    <style>
+        /* General body styling */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        /* Header styling */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+        }
+
+        /* Section styling */
+        section {
+            margin: 30px auto;
+            padding: 20px;
+            width: 80%;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        h2 {
+            color: #34495e;
+        }
+
+        /* Background example boxes */
+        .bg-box {
+            width: 200px;
+            height: 150px;
+            margin: 20px auto;
+            border: 2px solid #333;
+            border-radius: 5px;
+            line-height: 150px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            background-image: url("https://www.transparenttextures.com/patterns/brick-wall.png");
+        }
+
+        .repeat {
+            background-repeat: repeat;
+        }
+
+        .no-repeat {
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .repeat-x {
+            background-repeat: repeat-x;
+        }
+
+        .repeat-y {
+            background-repeat: repeat-y;
+        }
+
+        /* Table styling */
+        table {
+            width: 60%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CSS Background Repeat Demo</h1>
+    </header>
+
+    <section>
+        <h2>Introduction</h2>
+        <p>
+            The <b>background-repeat</b> property in CSS allows you to control how a background image is repeated in an element.
+            You can use it to tile images, display them once, or repeat them horizontally/vertically.
+        </p>
+    </section>
+
+    <section>
+        <h2>Background Repeat Examples</h2>
+
+        <div class="bg-box repeat">repeat</div>
+        <div class="bg-box no-repeat">no-repeat</div>
+        <div class="bg-box repeat-x">repeat-x</div>
+        <div class="bg-box repeat-y">repeat-y</div>
+    </section>
+
+    <section>
+        <h2>Summary Table</h2>
+        <table>
+            <tr>
+                <th>Property</th>
+                <th>Behavior</th>
+            </tr>
+            <tr>
+                <td>repeat</td>
+                <td>Repeats the image both horizontally and vertically</td>
+            </tr>
+            <tr>
+                <td>no-repeat</td>
+                <td>Displays the image only once</td>
+            </tr>
+            <tr>
+                <td>repeat-x</td>
+                <td>Repeats the image horizontally only</td>
+            </tr>
+            <tr>
+                <td>repeat-y</td>
+                <td>Repeats the image vertically only</td>
+            </tr>
+        </table>
+    </section>
+
+    <footer>
+        <p>© 2025 CSS Background Repeat Example</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emoji Positioning and Fixed Size</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+        }
+
+        /* Section Styling */
+        .section {
+            background-color: white;
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #aaa;
+        }
+
+        /* Fixed size emojis */
+        .emoji {
+            font-size: 50px;
+            margin: 15px;
+            display: inline-block;
+        }
+
+        /* Positioning Container */
+        .position-container {
+            width: 350px;
+            height: 200px;
+            margin: 30px auto;
+            border: 2px solid #2c3e50;
+            background-color: #dcdcdc;
+            position: relative;
+            border-radius: 10px;
+        }
+
+        /* Labels for positioning types */
+        .label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* Different Positioning Examples */
+        .static-emoji {
+            position: static;
+            font-size: 40px;
+        }
+
+        .relative-emoji {
+            position: relative;
+            top: 20px;
+            left: 20px;
+            font-size: 40px;
+            color: #e67e22;
+        }
+
+        .absolute-emoji {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+            color: #27ae60;
+        }
+
+        .sticky-emoji {
+            position: sticky;
+            top: 0;
+            font-size: 40px;
+            color: #2980b9;
+            background-color: #f1c40f;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .fixed-emoji {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            font-size: 50px;
+            color: #c0392b;
+        }
+
+        /* Description Text */
+        p.description {
+            text-align: center;
+            font-size: 16px;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Emojis with Fixed Size and CSS Positioning</h1>
+
+    <!-- Section 1: Fixed Size Emojis -->
+    <div class="section">
+        <h2>Fixed Size Emojis</h2>
+        <span class="emoji">😀</span>
+        <span class="emoji">🎉</span>
+        <span class="emoji">🚀</span>
+        <span class="emoji">❤️</span>
+        <p class="description">All emojis have a fixed font size of 50px.</p>
+    </div>
+
+    <!-- Section 2: Static and Relative Position -->
+    <div class="section">
+        <h2>Static and Relative Position</h2>
+        <div class="position-container">
+            <span class="static-emoji">🌟</span>
+            <span class="relative-emoji">🔥</span>
+        </div>
+        <p class="description">The 🌟 emoji uses <b>static</b> positioning (default). The 🔥 emoji uses <b>relative</b> positioning, moving 20px down and right.</p>
+    </div>
+
+    <!-- Section 3: Absolute Position -->
+    <div class="section">
+        <h2>Absolute Position</h2>
+        <div class="position-container">
+            <span class="absolute-emoji">🧭</span>
+        </div>
+        <p class="description">The 🧭 emoji uses <b>absolute</b> positioning, placed 10px from the top and right of the container.</p>
+    </div>
+
+    <!-- Section 4: Sticky Position -->
+    <div class="section">
+        <h2>Sticky Position</h2>
+        <p class="description">Scroll down to see the ⚡ emoji stick to the top of its container.</p>
+        <div class="position-container" style="height: 400px; overflow-y: scroll;">
+            <div style="height: 600px;">
+                <span class="sticky-emoji">⚡</span>
+                <p style="margin-top: 350px;">This is content below the sticky emoji.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Fixed Position -->
+    <div class="section">
+        <h2>Fixed Position</h2>
+        <p class="description">The 📌 emoji stays fixed at the bottom-right corner of the viewport even when scrolling.</p>
+    </div>
+    <span class="fixed-emoji">📌</span>
+
+</body>
+</html>

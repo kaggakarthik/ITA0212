@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Number Operations</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        background-color: #fff;
+        padding: 50px 40px;
+        border-radius: 15px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        max-width: 700px;
+        width: 100%;
+    }
+
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 40px;
+        font-size: 36px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+        color: #34495e;
+        font-size: 20px;
+    }
+
+    input[type="number"] {
+        width: 100%;
+        padding: 16px;
+        margin-bottom: 25px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 20px;
+    }
+
+    button {
+        width: 100%;
+        padding: 16px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #2980b9;
+    }
+
+    h3 {
+        margin-top: 40px;
+        color: #2c3e50;
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .output-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .output-box {
+        background-color: #ecf0f1;
+        padding: 20px;
+        border-radius: 10px;
+        font-size: 22px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .output-box span {
+        font-weight: bold;
+        color: #2c3e50;
+    }
+
+    @media (max-width: 700px) {
+        .container {
+            padding: 40px 25px;
+        }
+        h1 {
+            font-size: 30px;
+        }
+        label, input[type="number"], .output-box, button {
+            font-size: 18px;
+        }
+        h3 {
+            font-size: 24px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Interactive Number Operations</h1>
+
+    <label for="numberInput">Enter a number:</label>
+    <input type="number" id="numberInput" placeholder="Enter a number" step="any">
+
+    <label for="decimalDigits">Number of digits after decimal:</label>
+    <input type="number" id="decimalDigits" placeholder="e.g., 2" min="0">
+
+    <button onclick="performOperations()">Show Results</button>
+
+    <h3>Results</h3>
+    <div class="output-container">
+        <div class="output-box">Exponential Value: <span id="exponential"></span></div>
+        <div class="output-box">Number with Fixed Decimals: <span id="fixedDigits"></span></div>
+        <div class="output-box">Number as String: <span id="toString"></span></div>
+        <div class="output-box">Negative Infinity: <span id="negInfinity"></span></div>
+    </div>
+</div>
+
+<script>
+function performOperations() {
+    const numInput = document.getElementById('numberInput').value;
+    const digitsInput = document.getElementById('decimalDigits').value;
+
+    let num = parseFloat(numInput);
+    let digits = parseInt(digitsInput);
+
+    if (isNaN(num)) {
+        alert("Please enter a valid number!");
+        return;
+    }
+
+    if (isNaN(digits)) digits = 2;
+
+    document.getElementById('exponential').innerText = num.toExponential();
+    document.getElementById('fixedDigits').innerText = num.toFixed(digits);
+    document.getElementById('toString').innerText = num.toString();
+    document.getElementById('negInfinity').innerText = Number.NEGATIVE_INFINITY;
+}
+</script>
+
+</body>
+</html>

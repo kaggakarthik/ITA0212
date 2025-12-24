@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animated HTML Elements</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #74ebd5, #acb6e5);
+        margin: 0;
+        padding: 20px;
+        animation: fadeIn 2s;
+    }
+
+    h1 {
+        text-align: center;
+        animation: slideDown 1.5s;
+    }
+
+    section {
+        background: white;
+        margin: 20px auto;
+        padding: 20px;
+        width: 80%;
+        border-radius: 10px;
+        animation: zoomIn 1s;
+    }
+
+    p {
+        animation: fadeText 2s infinite alternate;
+    }
+
+    ul li {
+        animation: moveLeft 1s ease-in-out;
+    }
+
+    button {
+        padding: 10px 20px;
+        background-color: #ff5722;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        animation: pulse 1.5s infinite;
+    }
+
+    img {
+        display: block;
+        margin: auto;
+        animation: rotateImg 4s linear infinite;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        animation: slideRight 1.5s;
+    }
+
+    th, td {
+        border: 1px solid black;
+        padding: 10px;
+        text-align: center;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+        from { transform: translateY(-50px); }
+        to { transform: translateY(0); }
+    }
+
+    @keyframes zoomIn {
+        from { transform: scale(0.8); }
+        to { transform: scale(1); }
+    }
+
+    @keyframes fadeText {
+        from { color: black; }
+        to { color: #ff5722; }
+    }
+
+    @keyframes moveLeft {
+        from { transform: translateX(-20px); }
+        to { transform: translateX(0); }
+    }
+
+    @keyframes slideRight {
+        from { transform: translateX(50px); }
+        to { transform: translateX(0); }
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes rotateImg {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Animated HTML Elements</h1>
+
+<section>
+    <h2>Paragraph Animation</h2>
+    <p>This paragraph changes color continuously using animation.</p>
+</section>
+
+<section>
+    <h2>List Animation</h2>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Image Animation</h2>
+    <img src="https://via.placeholder.com/120" alt="Sample Image">
+</section>
+
+<section>
+    <h2>Table Animation</h2>
+    <table>
+        <tr>
+            <th>Course</th>
+            <th>Duration</th>
+        </tr>
+        <tr>
+            <td>HTML</td>
+            <td>2 Weeks</td>
+        </tr>
+        <tr>
+            <td>CSS</td>
+            <td>3 Weeks</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>Form & Button Animation</h2>
+    <form>
+        Name: <input type="text"><br><br>
+        Email: <input type="email"><br><br>
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+</body>
+</html>

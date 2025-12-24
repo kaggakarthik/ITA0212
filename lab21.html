@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Single Page Layout</title>
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        /* Header */
+        header {
+            background-color: #0077b6;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        /* Container for sidebar + main content */
+        .container {
+            display: flex;
+            min-height: 70vh;
+        }
+
+        /* Sidebar */
+        nav {
+            width: 25%;
+            background-color: #023e8a;
+            color: white;
+            padding: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-bottom: 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            padding: 8px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #0077b6;
+        }
+
+        /* Main content */
+        main {
+            width: 75%;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+
+        main h2 {
+            color: #0077b6;
+            margin-top: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0077b6;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            nav, main {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>My Website</h1>
+        <p>Welcome to the single-page layout example</p>
+    </header>
+
+    <!-- Sidebar + Main Content -->
+    <div class="container">
+        <!-- Sidebar -->
+        <nav>
+            <h3>Navigation</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            <section id="home">
+                <h2>Home</h2>
+                <p>This is the home section. It contains introductory content about the website.</p>
+            </section>
+
+            <section id="about">
+                <h2>About</h2>
+                <p>This section describes information about the website or company. You can add images, text, or videos here.</p>
+            </section>
+
+            <section id="services">
+                <h2>Services</h2>
+                <p>Details of the services offered can be listed here. You can use tables or cards to showcase services clearly.</p>
+            </section>
+
+            <section id="contact">
+                <h2>Contact</h2>
+                <p>This section contains contact information or a contact form for users to reach out.</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 My Website. All rights reserved.
+    </footer>
+
+</body>
+</html>

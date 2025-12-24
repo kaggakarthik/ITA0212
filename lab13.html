@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inline and Internal CSS Example</title>
+
+    <!-- Internal Style Sheet -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        h2 {
+            color: darkblue;
+            text-align: center;
+        }
+
+        .box {
+            width: 300px;
+            padding: 20px;
+            background-color: white;
+            margin: 20px auto;
+            border: 2px solid #333;
+            border-radius: 5px;
+        }
+
+        p {
+            color: #333;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Inline and Internal CSS</h2>
+
+    <div class="box">
+        <p>
+            This paragraph is styled using <b>internal CSS</b>.
+        </p>
+
+        <p style="color:red; font-weight:bold;">
+            This paragraph is styled using <b>inline CSS</b>.
+        </p>
+
+        <button style="background-color: green; color: white; padding: 8px;">
+            Inline Styled Button
+        </button>
+    </div>
+
+</body>
+</html>

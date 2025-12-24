@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Picture Slider Animation</title>
+
+    <!-- Internal CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        /* Slider container */
+        .slider {
+            width: 500px;
+            height: 300px;
+            margin: 30px auto;
+            overflow: hidden;
+            border: 2px solid #333;
+            position: relative;
+            background-color: white;
+        }
+
+        /* Image wrapper */
+        .slides {
+            width: 1500px;
+            height: 300px;
+            display: flex;
+            transition: 1s ease-in-out;
+        }
+
+        /* Images */
+        .slides img {
+            width: 500px;
+            height: 300px;
+        }
+
+        /* Hide radio buttons */
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* Radio button mapping */
+        #slide1:checked ~ .slides {
+            margin-left: 0px;
+        }
+
+        #slide2:checked ~ .slides {
+            margin-left: -500px;
+        }
+
+        #slide3:checked ~ .slides {
+            margin-left: -1000px;
+        }
+
+        /* Navigation buttons */
+        .navigation {
+            margin-top: 15px;
+        }
+
+        .navigation label {
+            padding: 8px 15px;
+            border: 1px solid black;
+            margin: 5px;
+            cursor: pointer;
+            background-color: #ddd;
+        }
+
+        .navigation label:hover {
+            background-color: #aaa;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Picture Slider Animation Using Radio Buttons</h2>
+
+    <div class="slider">
+
+        <!-- Radio Buttons -->
+        <input type="radio" name="slider" id="slide1" checked>
+        <input type="radio" name="slider" id="slide2">
+        <input type="radio" name="slider" id="slide3">
+
+        <!-- Images -->
+        <div class="slides">
+            <img src="https://www.m9.news/wp-content/uploads/2025/12/hardik-pandya-paparazzi.jpg" alt="Image 1">
+            <img src="https://lh5.googleusercontent.com/FSs9-CfMuqPFRu9w_9TdRw6-0MqFzVVPadafAQPgluzfeG-eX3L2JolMYThe14UHJCp6l1XVEp4wPbU7cDLjTpibBTJb8wISxWmwwdepSQ8aoinDYW9C-judZrFaLy4cGfLfS4EpW4vEy0ywXnyD6GUsRs2X" alt="Image 2">
+            <img src="https://i.pinimg.com/736x/0e/d5/8c/0ed58cccd51c4758e634d0b29e8cb0c2.jpg" alt="Image 3">
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <label for="slide1">Image 1</label>
+        <label for="slide2">Image 2</label>
+        <label for="slide3">Image 3</label>
+    </div>
+
+</body>
+</html>

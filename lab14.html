@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Absolute Positioning – Expanded Example</title>
+
+    <!-- Internal CSS -->
+    <style>
+        /* Page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Heading */
+        h1 {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            margin: 0;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        /* Parent container */
+        .container {
+            position: relative; /* Reference for absolute positioning */
+            width: 500px;
+            height: 300px;
+            margin: 40px auto;
+            border: 3px solid #333;
+            background-color: white;
+        }
+
+        /* Common box styles */
+        .box {
+            width: 220px;
+            height: 130px;
+            color: white;
+            font-weight: bold;
+            line-height: 130px;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        /* First element */
+        .box1 {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            background-color: steelblue;
+        }
+
+        /* Second element (overlapping) */
+        .box2 {
+            position: absolute;
+            top: 80px;
+            left: 120px;
+            background-color: crimson;
+        }
+
+        /* Third overlapping element */
+        .box3 {
+            position: absolute;
+            top: 120px;
+            left: 180px;
+            background-color: seagreen;
+        }
+
+        /* Info section */
+        .info {
+            width: 500px;
+            margin: auto;
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        footer {
+            margin-top: 20px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS Absolute Positioning</h1>
+
+    <h2>Overlapping Elements Example</h2>
+
+    <div class="container">
+        <div class="box box1">Box 1</div>
+        <div class="box box2">Box 2</div>
+        <div class="box box3">Box 3</div>
+    </div>
+
+    <div class="info">
+        <p>
+            This example demonstrates <b>absolute positioning</b> in CSS.
+            The parent container uses <code>position: relative</code>, while
+            the boxes use <code>position: absolute</code>.
+        </p>
+        <p>
+            Different <code>top</code> and <code>left</code> values allow
+            elements to overlap each other.
+        </p>
+    </div>
+
+    <footer>
+        <p>© 2025 CSS Positioning Demo</p>
+    </footer>
+
+</body>
+</html>

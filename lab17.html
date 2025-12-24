@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Mark List</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #ff6f61;
+            color: #fff;
+            text-align: center;
+            padding: 25px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            font-weight: 300;
+        }
+
+        /* Container */
+        .container {
+            width: 85%;
+            margin: 30px auto;
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #ff6f61;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff6f61;
+            padding-bottom: 5px;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 2px solid #ff6f61;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        th {
+            background-color: #ff6f61;
+            color: #fff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #black;
+        }
+
+        tr:nth-child(odd) {
+            background-color:lightgreen;
+        }
+
+        tr:hover {
+            background-color:black;
+        }
+
+        /* Footer */
+        footer {
+            background-color: brown;
+            color: skyblue;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 30px;
+            border-top: 3px solid #e55347;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Class Test Mark List</h1>
+        <p>Displaying marks scored by students in the class test</p>
+    </header>
+
+    <!-- Container -->
+    <div class="container">
+        <h2>Mark List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Maths</th>
+                    <th>Science</th>
+                    <th>English</th>
+                    <th>Total Marks</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>John Doe</td>
+                    <td>85</td>
+                    <td>90</td>
+                    <td>78</td>
+                    <td>253</td>
+                    <td>84.33%</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Jane Smith</td>
+                    <td>92</td>
+                    <td>88</td>
+                    <td>95</td>
+                    <td>275</td>
+                    <td>91.67%</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Michael Brown</td>
+                    <td>76</td>
+                    <td>80</td>
+                    <td>85</td>
+                    <td>241</td>
+                    <td>80.33%</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Emily Davis</td>
+                    <td>89</td>
+                    <td>92</td>
+                    <td>90</td>
+                    <td>271</td>
+                    <td>90.33%</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>William Johnson</td>
+                    <td>70</td>
+                    <td>75</td>
+                    <td>80</td>
+                    <td>225</td>
+                    <td>75.00%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Class Test Mark List. All rights reserved.
+    </footer>
+
+</body>
+</html>

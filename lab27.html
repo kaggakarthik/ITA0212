@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Website Visitor Counter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 25px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .container {
+            margin-top: 120px;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        h3 {
+            font-size: 40px;
+            color: #ffeb3b;
+            margin-top: 10px;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Website Visitor Counter
+    </header>
+
+    <div class="container">
+        <h2>Welcome to My Website</h2>
+        <p>Total number of visitors:</p>
+        <h3 id="count">0</h3>
+    </div>
+
+    <footer>
+        © 2025 My Website
+    </footer>
+
+    <script>
+        let visitCount = localStorage.getItem("visitCount");
+
+        if (visitCount === null) {
+            visitCount = 1;
+        } else {
+            visitCount = parseInt(visitCount) + 1;
+        }
+
+        localStorage.setItem("visitCount", visitCount);
+        document.getElementById("count").innerText = visitCount;
+    </script>
+
+</body>
+</html>

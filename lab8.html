@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validation Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .error {
+            color: red;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        .success {
+            color: green;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Email Validation Form</h2>
+    <form id="emailForm" onsubmit="return validateEmail()">
+        <label for="email">Enter your Email:</label>
+        <input type="text" id="email" placeholder="example@domain.com">
+        <div id="message" class=""></div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+    function validateEmail() {
+        // Get email value
+        let email = document.getElementById('email').value.trim();
+        let message = document.getElementById('message');
+
+        // Regular expression for email validation
+        let emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        if(email === "") {
+            message.className = "error";
+            message.innerText = "Email field cannot be empty.";
+            return false; // prevent form submission
+        }
+
+        if(emailPattern.test(email)) {
+            message.className = "success";
+            message.innerText = "Valid Email Address!";
+            return true; // allow form submission
+        } else {
+            message.className = "error";
+            message.innerText = "Invalid Email Address. Please use format: example@domain.com";
+            return false; // prevent form submission
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Management - Menu with Bill</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background-color: #0077b6;
+        color: white;
+        text-align: center;
+        padding: 40px 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 3em;
+    }
+
+    header p {
+        margin-top: 10px;
+        font-size: 1.2em;
+    }
+
+    .menu-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 40px 20px;
+        gap: 20px;
+    }
+
+    .dish-card {
+        background-color: #ffffff;
+        width: 250px;
+        border-radius: 15px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        overflow: hidden;
+        text-align: center;
+        padding-bottom: 20px;
+        transition: transform 0.3s;
+    }
+
+    .dish-card:hover {
+        transform: scale(1.05);
+    }
+
+    .dish-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .dish-card h3 {
+        color: #0077b6;
+        margin: 10px 0 5px 0;
+    }
+
+    .dish-card p {
+        margin: 5px 0;
+        font-size: 0.95em;
+        color: #555;
+    }
+
+    .dish-card label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+        margin-right: 8px;
+    }
+
+    .confirm-btn {
+        display: block;
+        margin: 40px auto;
+        padding: 15px 40px;
+        font-size: 18px;
+        background-color: #0077b6;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .confirm-btn:hover {
+        background-color: #023e8a;
+    }
+
+    #confirmedDishes {
+        background-color: #ffffff;
+        width: 80%;
+        margin: 40px auto;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        display: none;
+        text-align: left;
+    }
+
+    #confirmedDishes h2 {
+        color: #0077b6;
+        margin-top: 0;
+    }
+
+    #confirmedDishes ul {
+        list-style-type: none;
+        padding-left: 0;
+        font-size: 18px;
+    }
+
+    #confirmedDishes li {
+        margin: 10px 0;
+    }
+
+    #confirmedDishes li::before {
+        content: "✅ ";
+    }
+
+    #totalBill {
+        font-size: 20px;
+        margin-top: 20px;
+        font-weight: bold;
+        color: #0077b6;
+    }
+
+    @media(max-width: 768px) {
+        .menu-container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dish-card {
+            width: 90%;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Hotel Deluxe Menu</h1>
+    <p>Select your favorite dishes and confirm your order</p>
+</header>
+
+<div class="menu-container">
+
+    <!-- Dish 1 -->
+    <div class="dish-card">
+        <img src="https://images.unsplash.com/photo-1601924582975-2fd9dcbd83a8" alt="Pizza">
+        <h3>Pizza</h3>
+        <p>Delicious cheesy pizza with fresh toppings.</p>
+        <p>Price: $12</p>
+        <label><input type="checkbox" name="dish" value="Pizza" data-price="12">Select</label>
+    </div>
+
+    <!-- Dish 2 -->
+    <div class="dish-card">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" alt="Burger">
+        <h3>Burger</h3>
+        <p>Juicy beef burger with lettuce and tomato.</p>
+        <p>Price: $10</p>
+        <label><input type="checkbox" name="dish" value="Burger" data-price="10">Select</label>
+    </div>
+
+    <!-- Dish 3 -->
+    <div class="dish-card">
+        <img src="https://images.unsplash.com/photo-1603076326064-6cb90f8c69f8" alt="Pasta">
+        <h3>Pasta</h3>
+        <p>Italian pasta with rich tomato sauce.</p>
+        <p>Price: $11</p>
+        <label><input type="checkbox" name="dish" value="Pasta" data-price="11">Select</label>
+    </div>
+
+    <!-- Dish 4 -->
+    <div class="dish-card">
+        <img src="https://images.unsplash.com/photo-1543779503-1cf1ebc4c02c" alt="Salad">
+        <h3>Salad</h3>
+        <p>Fresh garden salad with healthy ingredients.</p>
+        <p>Price: $8</p>
+        <label><input type="checkbox" name="dish" value="Salad" data-price="8">Select</label>
+    </div>
+
+    <!-- Dish 5 -->
+    <div class="dish-card">
+        <img src="https://images.unsplash.com/photo-1601312379256-96f86c31749a" alt="Sushi">
+        <h3>Sushi</h3>
+        <p>Assorted sushi with fresh fish and rice.</p>
+        <p>Price: $15</p>
+        <label><input type="checkbox" name="dish" value="Sushi" data-price="15">Select</label>
+    </div>
+
+</div>
+
+<button class="confirm-btn" onclick="showConfirmedDishes()">Confirm Selection</button>
+
+<div id="confirmedDishes">
+    <h2>Confirmed Dishes:</h2>
+    <ul id="dishList"></ul>
+    <div id="totalBill">Total Bill: $0</div>
+</div>
+
+<script>
+function showConfirmedDishes() {
+    const selectedDishes = [];
+    let total = 0;
+
+    const checkboxes = document.querySelectorAll('input[name="dish"]:checked');
+    checkboxes.forEach(cb => {
+        selectedDishes.push({name: cb.value, price: parseFloat(cb.dataset.price)});
+        total += parseFloat(cb.dataset.price);
+    });
+
+    const dishList = document.getElementById('dishList');
+    dishList.innerHTML = '';
+
+    if (selectedDishes.length > 0) {
+        selectedDishes.forEach(dish => {
+            const li = document.createElement('li');
+            li.textContent = `${dish.name} - $${dish.price}`;
+            dishList.appendChild(li);
+        });
+    } else {
+        const li = document.createElement('li');
+        li.textContent = 'No dishes selected!';
+        li.style.color = 'red';
+        dishList.appendChild(li);
+    }
+
+    document.getElementById('totalBill').textContent = `Total Bill: $${total}`;
+    document.getElementById('confirmedDishes').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

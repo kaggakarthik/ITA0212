@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Float Overlapping Elements</title>
+    <style>
+        /* Container styling */
+        .container {
+            width: 600px;
+            margin: 50px auto;
+            border: 2px solid #ccc;
+            padding: 20px;
+            position: relative; /* for overlapping */
+            height: 180px; /* to contain floated elements */
+        }
+
+        /* Box 1 */
+        .box1 {
+            width: 250px;
+            height: 150px;
+            background-color: #3498db;
+            color: white;
+            float: left;
+            text-align: center;
+            line-height: 150px;
+            font-size: 20px;
+            margin-right: -100px; /* negative margin to overlap */
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Box 2 */
+        .box2 {
+            width: 250px;
+            height: 150px;
+            background-color: #e74c3c;
+            color: white;
+            float: left;
+            text-align: center;
+            line-height: 150px;
+            font-size: 20px;
+            z-index: 1;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box1">Box 1</div>
+        <div class="box2">Box 2</div>
+    </div>
+
+</body>
+</html>
